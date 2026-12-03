@@ -1,4 +1,4 @@
-FROM quay.io/wildfly/wildfly:27.0.0.Final-jdk17
+FROM quay.io/wildfly/wildfly:42.0.0.Final-jdk21
 
 ARG WILDFLY_ADMIN_PASSWORD=wildsecret
 ARG POSTGRES_DRIVER_VERSION=42.5.4
