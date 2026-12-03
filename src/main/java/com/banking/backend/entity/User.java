@@ -1,31 +1,43 @@
 package com.banking.backend.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+
+import java.util.UUID;
 
 @Entity
 @Table(name = "users")
 public class User {
     @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
+    private UUID id;
+
+    @NotBlank
+    @Column(nullable = false, unique = true, length = 254)
     @Email
     private String email;
-    @NotNull
-    private String password;
-    @NotNull
-    private String first_name;
-    @NotNull
-    private String last_name;
+
+    @NotBlank
+    @Column(nullable = false, length = 255)
+    private String passwordHash;
+
+    @NotBlank
+    @Column(name = "first_name", nullable = false, length = 100)
+    private String firstName;
+
+    @NotBlank
+    @Column(name = "last_name", nullable = false, length = 100)
+    private String lastName;
 
     public User(){}
 
-    public User(@NotNull String email, @NotNull String password, @NotNull String first_name, @NotNull String last_name) {
+    public User(@NotNull String email, @NotNull String passwordHash, @NotNull String firstName, @NotNull String lastName) {
         this.email = email;
-        this.password = password;
-        this.first_name = first_name;
-        this.last_name = last_name;
+        this.passwordHash = passwordHash;
+        this.firstName = firstName;
+        this.lastName = lastName;
     }
 
     public @Email @NotNull String getEmail() {
@@ -36,27 +48,27 @@ public class User {
         this.email = email;
     }
 
-    public @NotNull String getPassword() {
-        return password;
+    public @NotNull String getPasswordHash() {
+        return passwordHash;
     }
 
-    public void setPassword(@NotNull String password) {
-        this.password = password;
+    public void setPasswordHash(@NotNull String password) {
+        this.passwordHash = password;
     }
 
-    public @NotNull String getFirst_name() {
-        return first_name;
+    public @NotNull String getFirstName() {
+        return firstName;
     }
 
-    public void setFirst_name(@NotNull String first_name) {
-        this.first_name = first_name;
+    public void setFirstName(@NotNull String first_name) {
+        this.firstName = first_name;
     }
 
-    public @NotNull String getLast_name() {
-        return last_name;
+    public @NotNull String getLastName() {
+        return lastName;
     }
 
-    public void setLast_name(@NotNull String last_name) {
-        this.last_name = last_name;
+    public void setLastName(@NotNull String last_name) {
+        this.lastName = last_name;
     }
 }
